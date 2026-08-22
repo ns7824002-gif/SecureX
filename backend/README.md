@@ -6,22 +6,33 @@ the Gemini API key.
 ## Setup
 
 ### Which Gemini model, and why
-This backend uses **`gemini-2.5-flash-lite`** (set in `backend/src/config/config.js`,
+This backend uses **`gemini-3.5-flash-lite`** (set in `backend/src/config/config.js`,
 overridable via `GEMINI_MODEL` in `.env`). It was chosen because:
-- Google positions Flash-Lite specifically for high-volume classification and
-  low-latency tasks — exactly what phishing/scam text analysis is — rather
-  than deep multi-step reasoning or agentic workflows.
-- It's the cheapest paid tier available ($0.10 / $0.40 per 1M input/output
-  tokens) and free-with-rate-limits for development, which matters since this
-  gets called per-notification on a phone.
-- The Gemini 2.5 line is the stable, proven fallback generation (as opposed to
-  the newer, faster-moving Gemini 3.x preview/GA churn), which suits a college
-  MVP that needs to keep working reliably without chasing model migrations.
-- The old `gemini-1.5-flash` model this project originally used is fully
-  retired — all Gemini 1.0/1.5 models now return `404`.
-- The SDK used is `@google/genai` (Google's current unified SDK). The older
-  `@google/generative-ai` package is deprecated and is not used anywhere in
-  this project.
+- It's a Flash-Lite model — Google's tier specifically built for high-volume
+  classification and low-latency tasks — exactly what phishing/scam text
+  analysis is, rather than deep multi-step reasoning or agentic workflows.
+- As of August 2026 it's **generally available (GA)**, i.e. stable and
+  production-ready — not a preview model that could change or vanish. Google
+  released it (alongside Gemini 3.6 Flash) specifically to move stable
+  workloads off the 2.5 generation.
+- It's still in the cheap/cost-efficient tier appropriate for a per-notification
+  call on a phone.
+
+**Migration history (so you know why the model name has changed twice):**
+1. Originally `gemini-1.5-flash` → retired, all 1.5 models return `404`.
+2. Then `gemini-2.5-flash-lite` → also retired/unavailable (confirmed by your
+   local `404` on `/api/health/gemini-test`).
+3. Now `gemini-3.5-flash-lite` → current GA stable model as of this writing.
+
+Google deprecates/retires Gemini models fairly often. If this endpoint ever
+404s again, check https://ai.google.dev/gemini-api/docs/models for the current
+GA Flash-Lite model name and update `GEMINI_MODEL` in `backend/.env` (no code
+change needed — you don't have to touch `config.js` for a model swap, `.env`
+overrides the default).
+
+The SDK used is `@google/genai` (Google's current unified SDK). The older
+`@google/generative-ai` package is deprecated and is not used anywhere in
+this project.
 
 ```bash
 cd backend

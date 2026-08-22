@@ -7,7 +7,7 @@ require('dotenv').config();
 const config = {
   port: process.env.PORT || 3000,
   geminiApiKey: process.env.GEMINI_API_KEY || null,
-  geminiModel: process.env.GEMINI_MODEL || 'gemini-2.5-flash-lite',
+  geminiModel: process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
   allowedOrigins: (process.env.ALLOWED_ORIGINS || 'http://localhost:3000')
     .split(',')
     .map((o) => o.trim()),
