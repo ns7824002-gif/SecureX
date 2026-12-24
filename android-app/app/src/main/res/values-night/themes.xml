@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!--
+      Previously there was no night variant of this theme at all, so
+      android:windowBackground stayed hardcoded to a light hex (#FAFAFA) even
+      when the system was in dark mode, while Material components (buttons,
+      cards) switched automatically - producing a mismatched half-light,
+      half-dark screen. This variant fixes just the background/text so the
+      whole screen is consistent in dark mode.
+    -->
+    <style name="Theme.SecureX" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/securex_primary</item>
+        <item name="colorPrimaryDark">@color/securex_primary_dark</item>
+        <item name="colorAccent">@color/securex_accent</item>
+        <item name="android:windowBackground">#121212</item>
+        <item name="colorOnPrimary">@color/securex_on_primary</item>
+        <item name="android:textColorPrimary">#EAEAEA</item>
+        <item name="android:textColorSecondary">#B0B0B0</item>
+    </style>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="securex_primary">#1565C0</color>
+    <color name="securex_primary_dark">#0D47A1</color>
+    <color name="securex_accent">#00BCD4</color>
+    <color name="securex_background">#FAFAFA</color>
+    <color name="securex_on_primary">#FFFFFF</color>
+
+    <color name="risk_low">#2E7D32</color>
+    <color name="risk_medium">#F9A825</color>
+    <color name="risk_high">#E65100</color>
+    <color name="risk_critical">#B00020</color>
+</resources>

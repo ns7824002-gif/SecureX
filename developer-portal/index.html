@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SecureX — Developer Portal</title>
+<link rel="stylesheet" href="css/style.css" />
+<!-- jsPDF: used only for the client-side "Export PDF" button. Loaded from a CDN, no build step needed. -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-logo" viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg">
+        <path fill="var(--accent)" d="M54,8 L86,20 V50 C86,72 72,90 54,98 C36,90 22,72 22,50 V20 Z"/>
+        <path fill="#0a0d15" d="M44,50 L50,58 L66,38 L71,42 L51,68 L39,55 Z"/>
+      </svg>
+      <span class="brand-name">SecureX <span class="brand-sub">Developer Mode</span></span>
+    </div>
+    <div id="backendStatus" class="status-pill status-unknown">Checking backend…</div>
+  </header>
+
+  <main class="container">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="website">🌐 Website</button>
+      <button class="tab-btn" data-tab="code">📄 Code</button>
+      <button class="tab-btn" data-tab="github">🐙 GitHub Repo</button>
+      <button class="tab-btn" data-tab="deps">📦 Dependencies</button>
+      <button class="tab-btn" data-tab="history">🕘 History</button>
+    </div>
+
+    <!-- WEBSITE SCAN -->
+    <section id="tab-website" class="tab-panel active">
+      <p class="panel-intro">
+        Enter a URL you own or have permission to test. Checks for missing security
+        headers, exposed config files (<code>.env</code>, <code>.git</code>), plaintext
+        HTTP, and server info leaks — read-only, non-intrusive.
+      </p>
+      <form id="websiteForm" class="scan-form">
+        <input type="text" id="websiteUrl" placeholder="example.com or https://example.com" autocomplete="off" required />
+        <button type="submit" id="websiteScanBtn">Scan</button>
+      </form>
+      <div id="websiteResults" class="results"></div>
+    </section>
+
+    <!-- CODE SCAN -->
+    <section id="tab-code" class="tab-panel">
+      <p class="panel-intro">
+        Paste a code file below, or upload one. Checks for hardcoded secrets, SQL
+        injection, XSS-prone code, weak crypto, and more — each finding includes the
+        exact line number <strong>and a concrete fix</strong>.
+      </p>
+      <form id="codeForm" class="scan-form scan-form-code">
+        <div class="code-input-row">
+          <input type="file" id="codeFile" accept=".js,.ts,.py,.java,.php,.rb,.go,.txt,.env" />
+          <span class="or-divider">or paste below</span>
+        </div>
+        <textarea id="codeText" placeholder="Paste your source code here…" spellcheck="false"></textarea>
+        <button type="submit" id="codeScanBtn">Scan Code</button>
+      </form>
+      <div id="codeResults" class="results"></div>
+    </section>
+
+    <!-- GITHUB REPO SCAN -->
+    <section id="tab-github" class="tab-panel">
+      <p class="panel-intro">
+        Scan an entire <strong>public</strong> GitHub repository. SecureX walks every
+        source file (skipping <code>node_modules</code>, build output, etc.) and reports
+        every finding with its exact file path and line — no cloning required.
+      </p>
+      <form id="githubForm" class="scan-form">
+        <input type="text" id="githubUrl" placeholder="https://github.com/owner/repo" autocomplete="off" required />
+        <button type="submit" id="githubScanBtn">Scan Repo</button>
+      </form>
+      <p class="panel-note">Public repos only. Large repos scan up to the first 40 relevant files.</p>
+      <div id="githubResults" class="results"></div>
+    </section>
+
+    <!-- DEPENDENCY SCAN -->
+    <section id="tab-deps" class="tab-panel">
+      <p class="panel-intro">
+        Paste your <code>package.json</code>, or upload it. Checks every dependency
+        against the OSV.dev vulnerability database (the same data GitHub Dependabot
+        uses) and tells you exactly which version to upgrade to.
+      </p>
+      <form id="depsForm" class="scan-form scan-form-code">
+        <div class="code-input-row">
+          <input type="file" id="depsFile" accept=".json" />
+          <span class="or-divider">or paste below</span>
+        </div>
+        <textarea id="depsText" placeholder='Paste your package.json contents here…' spellcheck="false"></textarea>
+        <button type="submit" id="depsScanBtn">Check Dependencies</button>
+      </form>
+      <div id="depsResults" class="results"></div>
+    </section>
+
+    <!-- HISTORY -->
+    <section id="tab-history" class="tab-panel">
+      <div class="history-header">
+        <p class="panel-intro" style="margin:0;">Your last 25 scans, saved in this browser.</p>
+        <button id="clearHistoryBtn" class="btn-secondary">Clear all</button>
+      </div>
+      <div id="historyList" class="history-list"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    SecureX Developer Portal — all checks run against the SecureX backend only.
+    No source code or scan targets are stored server-side; history lives in this
+    browser only.
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

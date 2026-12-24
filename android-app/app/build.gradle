@@ -1,0 +1,61 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'com.securex.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.securex.app"
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+
+        // Default backend URL used the FIRST time the app runs.
+        // Change this to wherever your backend is actually reachable from the
+        // phone (see android-app/README.md). The user can also override it
+        // later from the in-app Settings screen without rebuilding.
+        buildConfigField "String", "DEFAULT_BACKEND_URL", "\"http://10.0.2.2:3000\""
+        // The Developer Portal is served by the SAME backend server (see
+        // backend/src/server.js -> express.static(developer-portal)), so it
+        // shares the backend's host/port rather than needing a separate one.
+        buildConfigField "String", "DEFAULT_DEV_PORTAL_URL", "\"http://10.0.2.2:3000\""
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    buildFeatures {
+        buildConfig true
+        viewBinding true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core-ktx:1.13.1'
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+    implementation 'androidx.cardview:cardview:1.0.0'
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.8.4'
+
+    // Networking: plain OkHttp + coroutines instead of Retrofit, to keep the
+    // dependency list small and every network call easy to read line-by-line.
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1'
+}

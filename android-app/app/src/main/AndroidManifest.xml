@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Needed to call the backend over the network -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Needed so we can show our OWN "this looks like a scam" alert -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/Theme.SecureX"
+        android:usesCleartextTraffic="true">
+        <!--
+          usesCleartextTraffic=true is ONLY here so http://10.0.2.2:3000 (the
+          emulator's alias for your dev machine's localhost) works during
+          development. Once you deploy the backend behind HTTPS, remove this
+          line — see android-app/README.md "Going to production".
+        -->
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false"
+            android:label="@string/settings_title" />
+
+        <!--
+          This is the piece that lets SecureX read notification text.
+          Android will only let a service extend NotificationListenerService
+          if it: (1) is declared exactly like this with the BIND_NOTIFICATION_LISTENER_SERVICE
+          permission, and (2) the user has explicitly turned it on in
+          Settings > Notification access. There is no way to get this
+          permission via a normal runtime permission dialog — Android forces
+          it through Settings on purpose, because it's a sensitive permission.
+        -->
+        <service
+            android:name=".SecureXNotificationListener"
+            android:exported="false"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+    </application>
+
+</manifest>
