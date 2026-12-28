@@ -17,9 +17,15 @@ function getClient() {
 }
 
 const NOTIFICATION_PROMPT = `You are a cybersecurity assistant embedded in a mobile app called SecureX.
-Analyze the following notification/message text for signs of phishing, scams,
-impersonation, fake account alerts, suspicious links, OTP/payment scams, or
-social engineering.
+Analyze the following notification/message text (which may be in English, Hindi, or Hinglish) for signs of phishing, scams, impersonation, fake account alerts, suspicious links, OTP/payment scams, or social engineering.
+
+Pay special attention to Indian and Hinglish scam patterns:
+- UPI collect scams (asking the user to approve a request or enter their UPI PIN to receive money or cashback).
+- Fake KYC, PAN, Aadhaar, SIM card, FASTag, or electricity disconnection threats.
+- "Digital arrest" or fake police, CBI, Cyber Cell, NCB, customs, or courier seizure threats demanding immediate calls or transfers.
+- Urgent Hinglish pressure tactics (e.g., "jaldi", "turant", "abhi", "account band ho jayega", "OTP batao").
+
+Privacy note: Sensitive values have been locally masked as [REDACTED_OTP], [REDACTED_UPI], [REDACTED_PHONE], [REDACTED_ACCOUNT], or [REDACTED_EMAIL]. Treat these placeholders as normal masked user data, not as suspicious indicators on their own—judge the intent of the message around them (for example, a legitimate bank OTP notification vs. someone asking you to share your OTP).
 
 Respond with ONLY valid JSON (no markdown, no code fences, no preamble) in
 exactly this shape:
@@ -39,7 +45,7 @@ Message to analyze:
 """${'{{TEXT}}'}"""`;
 
 /**
- * @param {string} text - the notification/message text to analyze
+ * @param {string} text - the sanitized notification/message text to analyze
  * @returns {Promise<object|null>} parsed Gemini result, or null if Gemini isn't configured/fails
  */
 async function analyzeTextWithGemini(text) {
@@ -66,45 +72,4 @@ async function analyzeTextWithGemini(text) {
   }
 }
 
-/**
- * Lightweight connectivity check — sends a trivial prompt and confirms Gemini
- * responds, without running the full analysis prompt. Used by the
- * /api/health/gemini-test route so you can verify your key works before
- * relying on it for real analysis.
- * @returns {Promise<{ok: boolean, latencyMs: number|null, message: string}>}
- */
-async function testGeminiConnection() {
-  const ai = getClient();
-  if (!ai) {
-    return {
-      ok: false,
-      latencyMs: null,
-      message: 'No GEMINI_API_KEY configured in backend/.env — add it, then restart the server.',
-    };
-  }
-
-  const startedAt = Date.now();
-  try {
-    const response = await ai.models.generateContent({
-      model: config.geminiModel,
-      contents: 'Reply with exactly one word: OK',
-    });
-    const text = response.text.trim();
-    const latencyMs = Date.now() - startedAt;
-
-    return {
-      ok: true,
-      latencyMs,
-      message: `Gemini responded successfully via model "${config.geminiModel}". Raw reply: "${text}"`,
-    };
-  } catch (err) {
-    const latencyMs = Date.now() - startedAt;
-    return {
-      ok: false,
-      latencyMs,
-      message: `Gemini call failed: ${err.message}`,
-    };
-  }
-}
-
-module.exports = { analyzeTextWithGemini, testGeminiConnection };
+module.exports = { analyzeTextWithGemini };

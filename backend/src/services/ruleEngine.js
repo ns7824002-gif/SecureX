@@ -1,99 +1,103 @@
-// Rule-based checks for common phishing / scam / social-engineering signals.
-// This runs BEFORE (and independently of) Gemini, so the app still gives useful
-// results even if the AI call fails, is slow, or is rate-limited.
-//
-// Each rule contributes points toward a 0-100 risk score and tags a threat type.
+/**
+ * Deterministic Heuristic Rule Engine
+ * Fast, zero-latency pattern matching for phishing, OTP/payment scams,
+ * Indian UPI/KYC/Digital Arrest fraud, and Hinglish social engineering.
+ */
 
 const RULES = [
   {
-    id: 'urgency_language',
-    threatType: 'Social Engineering',
-    weight: 15,
-    pattern: /\b(urgent|immediately|act now|right away|final warning|last chance|within\s?\d+\s?(hours|minutes|hrs))\b/i,
-    reason: 'Uses urgency/pressure language, a common social-engineering tactic.',
-  },
-  {
-    id: 'account_suspended',
-    threatType: 'Fake Account Alert',
-    weight: 20,
-    pattern: /\b(account (has been |is )?(suspended|locked|limited|compromised|disabled)|verify your account|unusual (login|activity|sign-?in))\b/i,
-    reason: 'Claims your account is suspended/compromised to pressure a quick reaction.',
+    id: 'urgent_account_threat',
+    threatType: 'Phishing',
+    weight: 25,
+    pattern: /\b(account|wallet|card|netbanking)\b.{0,30}\b(suspend(ed)?|block(ed)?|compromis(ed)?|deactivat(ed)?|terminat(ed)?|frozen|restricted)\b/i,
+    reason: 'Claims your account is suspended or blocked to pressure a quick reaction.'
   },
   {
     id: 'otp_request',
     threatType: 'OTP/Payment Scam',
-    weight: 30,
-    pattern: /\b(otp|one[- ]?time password|verification code|cvv|pin number)\b.*\b(share|send|enter|provide|tell)\b|\b(share|send|enter|provide|tell).{0,20}\b(otp|code|cvv|pin)\b/i,
-    reason: 'Asks the recipient to share an OTP/verification code/CVV — legitimate services never ask for this.',
+    weight: 35,
+    pattern: /\b(otp|one[- ]?time password|verification code|cvv|pin number|upi pin)\b.{0,25}\b(share|send|enter|provide|tell|forward|batao|bhejo)\b|\b(share|send|enter|provide|tell|batao|bhejo)\b.{0,25}\b(otp|code|cvv|pin)\b/i,
+    reason: 'Asks you to share an OTP, PIN, or CVV — legitimate services never ask for this.'
   },
   {
     id: 'payment_request',
     threatType: 'OTP/Payment Scam',
-    weight: 20,
-    pattern: /\b(pay(ment)? (now|immediately|pending|failed)|refund (pending|failed)|update.{0,15}(payment|billing) (details|information)|gift card|wire transfer|crypto(currency)?)\b/i,
-    reason: 'References an urgent payment, refund, or unusual payment method (gift cards/crypto).',
+    weight: 25,
+    pattern: /\b(pay(ment)?|transfer|send)\s+(now|immediately|urgent(ly)?|fast)\b|\b(pending|failed)\s+(payment|refund|transaction)\b|\b(gift card|wire transfer|crypto(currency)?)\b/i,
+    reason: 'References an urgent payment, refund, or unusual payment method.'
+  },
+  {
+    id: 'upi_collect_scam',
+    threatType: 'OTP/Payment Scam',
+    weight: 35,
+    pattern: /\b(upi|gpay|phonepe|paytm|bhim)\b.{0,35}\b(collect|request|approve|enter pin|pin dalo|receive money|cashback|qr code scan)\b/i,
+    reason: 'Asks you to approve a UPI collect request or enter your PIN to receive money — PIN is only needed to send money.'
+  },
+  {
+    id: 'fake_kyc_block',
+    threatType: 'Phishing',
+    weight: 30,
+    pattern: /\b(kyc|pan card|aadhaar|aadhar|fastag|electricity bill|power supply|sim card)\b.{0,35}\b(update|expir(e|ed|ing)|suspend|disconnect|block|incomplete|pending)\b/i,
+    reason: 'Uses fake KYC, PAN/Aadhaar, or utility disconnection threats common in Indian phishing scams.'
+  },
+  {
+    id: 'digital_arrest_scam',
+    threatType: 'Impersonation',
+    weight: 40,
+    pattern: /\b(digital arrest|cbi|cyber cell|ncb|ed|enforcement directorate|customs|fedex|courier seized|arrest warrant|money laundering|trai)\b.{0,40}\b(case|parcel|drugs|illegal|video call|skype|whatsapp call|verify|fine|pay)\b/i,
+    reason: 'Impersonates police, customs, CBI, or Cyber Cell with legal/arrest threats — Indian law enforcement never conducts "digital arrests".'
+  },
+  {
+    id: 'hinglish_urgency_scam',
+    threatType: 'Social Engineering',
+    weight: 25,
+    pattern: /\b(jaldi|turant|abhi ke abhi|aaj hi)\b.{0,30}\b(paisa|paise|rupay|rs|upi|link|click|update|block|band ho jayega|verify)\b|\b(account|sim|number)\s+(band|block)\s+ho\s+jayega\b/i,
+    reason: 'Uses urgent Hinglish pressure tactics to rush you into clicking a link or sending money.'
   },
   {
     id: 'suspicious_link',
     threatType: 'Suspicious Link',
-    weight: 20,
-    pattern: /(https?:\/\/)?(bit\.ly|tinyurl\.com|t\.co|is\.gd|goo\.gl|[a-z0-9-]+\.(xyz|top|zip|click|country|kim|work|gq|tk))\b/i,
-    reason: 'Contains a shortened URL or a domain extension commonly abused for phishing.',
-  },
-  {
-    id: 'raw_ip_link',
-    threatType: 'Suspicious Link',
     weight: 25,
-    pattern: /https?:\/\/(\d{1,3}\.){3}\d{1,3}/i,
-    reason: 'Contains a link pointing to a raw IP address instead of a domain name — a strong phishing signal.',
+    pattern: /(https?:\/\/[^\s]+|bit\.ly\/|tinyurl\.com\/|t\.co\/|is\.gd\/|cutt\.ly\/|rb\.gy\/|\b[a-z0-9-]+\.(xyz|top|click|loan|win|gq|tk|ml|cf|buzz|icu)\b)/i,
+    reason: 'Contains a shortened or high-risk domain link.'
   },
   {
-    id: 'impersonation_keywords',
-    threatType: 'Impersonation',
-    weight: 15,
-    pattern: /\b(official (notice|department|team)|customer support team|security team|billing department)\b/i,
-    reason: 'Uses generic "official/support team" phrasing often used to impersonate real organizations.',
-  },
-  {
-    id: 'prize_lottery',
+    id: 'prize_lottery_bait',
     threatType: 'Scam',
     weight: 25,
-    pattern: /\b(you('ve| have) won|congratulations.{0,20}(selected|winner)|claim your (prize|reward|gift))\b/i,
-    reason: 'Classic lottery/prize scam phrasing.',
+    pattern: /\b(congratulations|you (have )?won|lucky winner|lottery|jackpot|claim your (prize|reward|bonus|gift)|kbc winner)\b/i,
+    reason: 'Promises an unexpected prize, lottery, or reward.'
   },
   {
-    id: 'mismatched_sender_bank',
+    id: 'impersonation_authority',
     threatType: 'Impersonation',
-    weight: 10,
-    pattern: /\b(bank|paypal|amazon|netflix|apple id|microsoft)\b.{0,40}\b(link|click|verify|update)\b/i,
-    reason: 'References a well-known brand alongside a request to click/verify — check the sender carefully.',
-  },
+    weight: 20,
+    pattern: /\b(rbi|reserve bank|income tax|it department|sbi|hdfc|icici|axis bank|amazon|flipkart|hr department|ceo|boss)\b.{0,35}\b(urgent|verify|click|refund|tax|penalty|gift card|confidential)\b/i,
+    reason: 'Claims to be a bank, government agency, or authority figure demanding urgent action.'
+  }
 ];
 
-/**
- * Runs all rules against a message and returns matched rules + a partial risk score.
- * @param {string} text
- * @returns {{ matches: Array<{id:string, threatType:string, weight:number, reason:string}>, ruleScore: number }}
- */
-function analyzeWithRules(text) {
+function analyzeWithRules(text = '') {
   if (!text || typeof text !== 'string') {
     return { matches: [], ruleScore: 0 };
   }
 
-  const matches = RULES.filter((rule) => rule.pattern.test(text)).map((rule) => ({
-    id: rule.id,
-    threatType: rule.threatType,
-    weight: rule.weight,
-    reason: rule.reason,
-  }));
+  const matches = [];
+  let rawScore = 0;
 
-  // Cap the rule-only contribution at 70 so Gemini's judgment can still move the
-  // needle; rules alone shouldn't be able to declare "100% certain scam".
-  const ruleScore = Math.min(
-    70,
-    matches.reduce((sum, m) => sum + m.weight, 0)
-  );
+  for (const rule of RULES) {
+    if (rule.pattern.test(text)) {
+      matches.push({
+        id: rule.id,
+        threatType: rule.threatType,
+        weight: rule.weight,
+        reason: rule.reason
+      });
+      rawScore += rule.weight;
+    }
+  }
 
+  const ruleScore = Math.min(100, rawScore);
   return { matches, ruleScore };
 }
 

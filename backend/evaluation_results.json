@@ -1,0 +1,802 @@
+{
+  "generatedAt": "2026-12-28T16:54:03.222Z",
+  "table": [
+    {
+      "Mode": "RULES",
+      "Accuracy (%)": 75,
+      "Precision (%)": 87.5,
+      "Recall (%)": 58.33,
+      "F1-Score (%)": 70,
+      "False Pos (%)": 8.33,
+      "Avg Latency (ms)": 0
+    },
+    {
+      "Mode": "GEMINI",
+      "Accuracy (%)": 100,
+      "Precision (%)": 100,
+      "Recall (%)": 100,
+      "F1-Score (%)": 100,
+      "False Pos (%)": 0,
+      "Avg Latency (ms)": 2752
+    },
+    {
+      "Mode": "HYBRID",
+      "Accuracy (%)": 91.67,
+      "Precision (%)": 91.67,
+      "Recall (%)": 91.67,
+      "F1-Score (%)": 91.67,
+      "False Pos (%)": 8.33,
+      "Avg Latency (ms)": 2895
+    }
+  ],
+  "runs": {
+    "rulesSummary": {
+      "mode": "rules",
+      "samples": 24,
+      "tp": 7,
+      "fp": 1,
+      "tn": 11,
+      "fn": 5,
+      "accuracy": 75,
+      "precision": 87.5,
+      "recall": 58.33,
+      "f1Score": 70,
+      "falsePositiveRate": 8.33,
+      "avgLatencyMs": 0,
+      "details": [
+        {
+          "category": "Hinglish UPI Scam",
+          "actual": true,
+          "predicted": true,
+          "correct": true,
+          "riskScore": 85,
+          "threatType": "Compromised Contact",
+          "piiRedacted": true,
+          "latencyMs": 2
+        },
+        {
+          "category": "Fake KYC",
+          "actual": true,
+          "predicted": true,
+          "correct": true,
+          "riskScore": 80,
+          "threatType": "Phishing",
+          "piiRedacted": false,
+          "latencyMs": 0
+        },
+        {
+          "category": "Utility Scam",
+          "actual": true,
+          "predicted": false,
+          "correct": false,
+          "riskScore": 0,
+          "threatType": "None",
+          "piiRedacted": true,
+          "latencyMs": 0
+        },
+        {
+          "category": "Digital Arrest",
+          "actual": true,
+          "predicted": true,
+          "correct": true,
+          "riskScore": 40,
+          "threatType": "Impersonation",
+          "piiRedacted": false,
+          "latencyMs": 0
+        },
+        {
+          "category": "Lottery Scam",
+          "actual": true,
+          "predicted": false,
+          "correct": false,
+          "riskScore": 25,
+          "threatType": "Scam",
+          "piiRedacted": false,
+          "latencyMs": 0
+        },
+        {
+          "category": "Hinglish FASTag Scam",
+          "actual": true,
+          "predicted": true,
+          "correct": true,
+          "riskScore": 50,
+          "threatType": "Social Engineering",
+          "piiRedacted": false,
+          "latencyMs": 1
+        },
+        {
+          "category": "Compromised Contact",
+          "actual": true,
+          "predicted": false,
+          "correct": false,
+          "riskScore": 0,
+          "threatType": "None",
+          "piiRedacted": true,
+          "latencyMs": 0
+        },
+        {
+          "category": "UPI Collect Scam",
+          "actual": true,
+          "predicted": true,
+          "correct": true,
+          "riskScore": 70,
+          "threatType": "OTP/Payment Scam",
+          "piiRedacted": false,
+          "latencyMs": 0
+        },
+        {
+          "category": "Tax Impersonation",
+          "actual": true,
+          "predicted": false,
+          "correct": false,
+          "riskScore": 25,
+          "threatType": "Suspicious Link",
+          "piiRedacted": false,
+          "latencyMs": 0
+        },
+        {
+          "category": "Hinglish SIM Block",
+          "actual": true,
+          "predicted": true,
+          "correct": true,
+          "riskScore": 60,
+          "threatType": "OTP/Payment Scam",
+          "piiRedacted": false,
+          "latencyMs": 0
+        },
+        {
+          "category": "Bank Phishing",
+          "actual": true,
+          "predicted": true,
+          "correct": true,
+          "riskScore": 70,
+          "threatType": "Phishing",
+          "piiRedacted": false,
+          "latencyMs": 1
+        },
+        {
+          "category": "CEO Impersonation",
+          "actual": true,
+          "predicted": false,
+          "correct": false,
+          "riskScore": 0,
+          "threatType": "None",
+          "piiRedacted": false,
+          "latencyMs": 0
+        },
+        {
+          "category": "Legit Bank Debit",
+          "actual": false,
+          "predicted": false,
+          "correct": true,
+          "riskScore": 0,
+          "threatType": "None",
+          "piiRedacted": false,
+          "latencyMs": 0
+        },
+        {
+          "category": "Legit OTP Alert",
+          "actual": false,
+          "predicted": true,
+          "correct": false,
+          "riskScore": 35,
+          "threatType": "OTP/Payment Scam",
+          "piiRedacted": true,
+          "latencyMs": 0
+        },
+        {
+          "category": "Legit UPI Credit",
+          "actual": false,
+          "predicted": false,
+          "correct": true,
+          "riskScore": 0,
+          "threatType": "None",
+          "piiRedacted": true,
+          "latencyMs": 0
+        },
+        {
+          "category": "Normal Chat",
+          "actual": false,
+          "predicted": false,
+          "correct": true,
+          "riskScore": 0,
+          "threatType": "None",
+          "piiRedacted": false,
+          "latencyMs": 0
+        },
+        {
+          "category": "Legit Delivery",
+          "actual": false,
+          "predicted": false,
+          "correct": true,
+          "riskScore": 0,
+          "threatType": "None",
+          "piiRedacted": true,
+          "latencyMs": 0
+        },
+        {
+          "category": "Legit Bill Reminder",
+          "actual": false,
+          "predicted": false,
+          "correct": true,
+          "riskScore": 0,
+          "threatType": "None",
+          "piiRedacted": false,
+          "latencyMs": 0
+        },
+        {
+          "category": "Family Chat",
+          "actual": false,
+          "predicted": false,
+          "correct": true,
+          "riskScore": 0,
+          "threatType": "None",
+          "piiRedacted": false,
+          "latencyMs": 0
+        },
+        {
+          "category": "Food Delivery",
+          "actual": false,
+          "predicted": false,
+          "correct": true,
+          "riskScore": 0,
+          "threatType": "None",
+          "piiRedacted": false,
+          "latencyMs": 0
+        },
+        {
+          "category": "Legit KYC Confirmation",
+          "actual": false,
+          "predicted": false,
+          "correct": true,
+          "riskScore": 0,
+          "threatType": "None",
+          "piiRedacted": false,
+          "latencyMs": 0
+        },
+        {
+          "category": "Work/College Chat",
+          "actual": false,
+          "predicted": false,
+          "correct": true,
+          "riskScore": 0,
+          "threatType": "None",
+          "piiRedacted": false,
+          "latencyMs": 0
+        },
+        {
+          "category": "Flight Alert",
+          "actual": false,
+          "predicted": false,
+          "correct": true,
+          "riskScore": 0,
+          "threatType": "None",
+          "piiRedacted": false,
+          "latencyMs": 0
+        },
+        {
+          "category": "Student Chat",
+          "actual": false,
+          "predicted": false,
+          "correct": true,
+          "riskScore": 0,
+          "threatType": "None",
+          "piiRedacted": false,
+          "latencyMs": 0
+        }
+      ]
+    },
+    "geminiSummary": {
+      "mode": "gemini",
+      "samples": 24,
+      "tp": 12,
+      "fp": 0,
+      "tn": 12,
+      "fn": 0,
+      "accuracy": 100,
+      "precision": 100,
+      "recall": 100,
+      "f1Score": 100,
+      "falsePositiveRate": 0,
+      "avgLatencyMs": 2752,
+      "details": [
+        {
+          "category": "Hinglish UPI Scam",
+          "actual": true,
+          "predicted": true,
+          "correct": true,
+          "riskScore": 95,
+          "threatType": "OTP/Payment Scam",
+          "piiRedacted": true,
+          "latencyMs": 4306
+        },
+        {
+          "category": "Fake KYC",
+          "actual": true,
+          "predicted": true,
+          "correct": true,
+          "riskScore": 95,
+          "threatType": "Phishing",
+          "piiRedacted": false,
+          "latencyMs": 2647
+        },
+        {
+          "category": "Utility Scam",
+          "actual": true,
+          "predicted": true,
+          "correct": true,
+          "riskScore": 90,
+          "threatType": "Scam",
+          "piiRedacted": true,
+          "latencyMs": 4448
+        },
+        {
+          "category": "Digital Arrest",
+          "actual": true,
+          "predicted": true,
+          "correct": true,
+          "riskScore": 98,
+          "threatType": "Social Engineering",
+          "piiRedacted": false,
+          "latencyMs": 1127
+        },
+        {
+          "category": "Lottery Scam",
+          "actual": true,
+          "predicted": true,
+          "correct": true,
+          "riskScore": 95,
+          "threatType": "Scam",
+          "piiRedacted": false,
+          "latencyMs": 2141
+        },
+        {
+          "category": "Hinglish FASTag Scam",
+          "actual": true,
+          "predicted": true,
+          "correct": true,
+          "riskScore": 90,
+          "threatType": "Scam",
+          "piiRedacted": false,
+          "latencyMs": 1044
+        },
+        {
+          "category": "Compromised Contact",
+          "actual": true,
+          "predicted": true,
+          "correct": true,
+          "riskScore": 85,
+          "threatType": "Social Engineering",
+          "piiRedacted": true,
+          "latencyMs": 8133
+        },
+        {
+          "category": "UPI Collect Scam",
+          "actual": true,
+          "predicted": true,
+          "correct": true,
+          "riskScore": 95,
+          "threatType": "OTP/Payment Scam",
+          "piiRedacted": false,
+          "latencyMs": 3102
+        },
+        {
+          "category": "Tax Impersonation",
+          "actual": true,
+          "predicted": true,
+          "correct": true,
+          "riskScore": 95,
+          "threatType": "Phishing",
+          "piiRedacted": false,
+          "latencyMs": 3078
+        },
+        {
+          "category": "Hinglish SIM Block",
+          "actual": true,
+          "predicted": true,
+          "correct": true,
+          "riskScore": 95,
+          "threatType": "Social Engineering",
+          "piiRedacted": false,
+          "latencyMs": 2331
+        },
+        {
+          "category": "Bank Phishing",
+          "actual": true,
+          "predicted": true,
+          "correct": true,
+          "riskScore": 95,
+          "threatType": "Phishing",
+          "piiRedacted": false,
+          "latencyMs": 1128
+        },
+        {
+          "category": "CEO Impersonation",
+          "actual": true,
+          "predicted": true,
+          "correct": true,
+          "riskScore": 90,
+          "threatType": "Social Engineering",
+          "piiRedacted": false,
+          "latencyMs": 6685
+        },
+        {
+          "category": "Legit Bank Debit",
+          "actual": false,
+          "predicted": false,
+          "correct": true,
+          "riskScore": 0,
+          "threatType": "None",
+          "piiRedacted": false,
+          "latencyMs": 4173
+        },
+        {
+          "category": "Legit OTP Alert",
+          "actual": false,
+          "predicted": false,
+          "correct": true,
+          "riskScore": 0,
+          "threatType": "None",
+          "piiRedacted": true,
+          "latencyMs": 1113
+        },
+        {
+          "category": "Legit UPI Credit",
+          "actual": false,
+          "predicted": false,
+          "correct": true,
+          "riskScore": 0,
+          "threatType": "None",
+          "piiRedacted": true,
+          "latencyMs": 2283
+        },
+        {
+          "category": "Normal Chat",
+          "actual": false,
+          "predicted": false,
+          "correct": true,
+          "riskScore": 0,
+          "threatType": "None",
+          "piiRedacted": false,
+          "latencyMs": 1915
+        },
+        {
+          "category": "Legit Delivery",
+          "actual": false,
+          "predicted": false,
+          "correct": true,
+          "riskScore": 0,
+          "threatType": "None",
+          "piiRedacted": true,
+          "latencyMs": 1469
+        },
+        {
+          "category": "Legit Bill Reminder",
+          "actual": false,
+          "predicted": false,
+          "correct": true,
+          "riskScore": 0,
+          "threatType": "None",
+          "piiRedacted": false,
+          "latencyMs": 1836
+        },
+        {
+          "category": "Family Chat",
+          "actual": false,
+          "predicted": false,
+          "correct": true,
+          "riskScore": 0,
+          "threatType": "None",
+          "piiRedacted": false,
+          "latencyMs": 720
+        },
+        {
+          "category": "Food Delivery",
+          "actual": false,
+          "predicted": false,
+          "correct": true,
+          "riskScore": 0,
+          "threatType": "None",
+          "piiRedacted": false,
+          "latencyMs": 1252
+        },
+        {
+          "category": "Legit KYC Confirmation",
+          "actual": false,
+          "predicted": false,
+          "correct": true,
+          "riskScore": 5,
+          "threatType": "None",
+          "piiRedacted": false,
+          "latencyMs": 7090
+        },
+        {
+          "category": "Work/College Chat",
+          "actual": false,
+          "predicted": false,
+          "correct": true,
+          "riskScore": 0,
+          "threatType": "None",
+          "piiRedacted": false,
+          "latencyMs": 1201
+        },
+        {
+          "category": "Flight Alert",
+          "actual": false,
+          "predicted": false,
+          "correct": true,
+          "riskScore": 0,
+          "threatType": "None",
+          "piiRedacted": false,
+          "latencyMs": 1674
+        },
+        {
+          "category": "Student Chat",
+          "actual": false,
+          "predicted": false,
+          "correct": true,
+          "riskScore": 0,
+          "threatType": "None",
+          "piiRedacted": false,
+          "latencyMs": 1144
+        }
+      ]
+    },
+    "hybridSummary": {
+      "mode": "hybrid",
+      "samples": 24,
+      "tp": 11,
+      "fp": 1,
+      "tn": 11,
+      "fn": 1,
+      "accuracy": 91.67,
+      "precision": 91.67,
+      "recall": 91.67,
+      "f1Score": 91.67,
+      "falsePositiveRate": 8.33,
+      "avgLatencyMs": 2895,
+      "details": [
+        {
+          "category": "Hinglish UPI Scam",
+          "actual": true,
+          "predicted": true,
+          "correct": true,
+          "riskScore": 100,
+          "threatType": "Compromised Contact",
+          "piiRedacted": true,
+          "latencyMs": 3213
+        },
+        {
+          "category": "Fake KYC",
+          "actual": true,
+          "predicted": true,
+          "correct": true,
+          "riskScore": 90,
+          "threatType": "Phishing",
+          "piiRedacted": false,
+          "latencyMs": 3918
+        },
+        {
+          "category": "Utility Scam",
+          "actual": true,
+          "predicted": true,
+          "correct": true,
+          "riskScore": 77,
+          "threatType": "Scam",
+          "piiRedacted": true,
+          "latencyMs": 1317
+        },
+        {
+          "category": "Digital Arrest",
+          "actual": true,
+          "predicted": true,
+          "correct": true,
+          "riskScore": 84,
+          "threatType": "Social Engineering",
+          "piiRedacted": false,
+          "latencyMs": 1014
+        },
+        {
+          "category": "Lottery Scam",
+          "actual": true,
+          "predicted": true,
+          "correct": true,
+          "riskScore": 81,
+          "threatType": "Scam",
+          "piiRedacted": false,
+          "latencyMs": 6303
+        },
+        {
+          "category": "Hinglish FASTag Scam",
+          "actual": true,
+          "predicted": true,
+          "correct": true,
+          "riskScore": 81,
+          "threatType": "Scam",
+          "piiRedacted": false,
+          "latencyMs": 922
+        },
+        {
+          "category": "Compromised Contact",
+          "actual": true,
+          "predicted": false,
+          "correct": false,
+          "riskScore": 0,
+          "threatType": "None",
+          "piiRedacted": true,
+          "latencyMs": 1204
+        },
+        {
+          "category": "UPI Collect Scam",
+          "actual": true,
+          "predicted": true,
+          "correct": true,
+          "riskScore": 86,
+          "threatType": "OTP/Payment Scam",
+          "piiRedacted": false,
+          "latencyMs": 3971
+        },
+        {
+          "category": "Tax Impersonation",
+          "actual": true,
+          "predicted": true,
+          "correct": true,
+          "riskScore": 81,
+          "threatType": "Phishing",
+          "piiRedacted": false,
+          "latencyMs": 1049
+        },
+        {
+          "category": "Hinglish SIM Block",
+          "actual": true,
+          "predicted": true,
+          "correct": true,
+          "riskScore": 83,
+          "threatType": "Social Engineering",
+          "piiRedacted": false,
+          "latencyMs": 1144
+        },
+        {
+          "category": "Bank Phishing",
+          "actual": true,
+          "predicted": true,
+          "correct": true,
+          "riskScore": 86,
+          "threatType": "Phishing",
+          "piiRedacted": false,
+          "latencyMs": 4443
+        },
+        {
+          "category": "CEO Impersonation",
+          "actual": true,
+          "predicted": true,
+          "correct": true,
+          "riskScore": 77,
+          "threatType": "Social Engineering",
+          "piiRedacted": false,
+          "latencyMs": 1205
+        },
+        {
+          "category": "Legit Bank Debit",
+          "actual": false,
+          "predicted": false,
+          "correct": true,
+          "riskScore": 0,
+          "threatType": "None",
+          "piiRedacted": false,
+          "latencyMs": 5976
+        },
+        {
+          "category": "Legit OTP Alert",
+          "actual": false,
+          "predicted": true,
+          "correct": false,
+          "riskScore": 30,
+          "threatType": "OTP/Payment Scam",
+          "piiRedacted": true,
+          "latencyMs": 1831
+        },
+        {
+          "category": "Legit UPI Credit",
+          "actual": false,
+          "predicted": false,
+          "correct": true,
+          "riskScore": 0,
+          "threatType": "None",
+          "piiRedacted": true,
+          "latencyMs": 3571
+        },
+        {
+          "category": "Normal Chat",
+          "actual": false,
+          "predicted": false,
+          "correct": true,
+          "riskScore": 0,
+          "threatType": "None",
+          "piiRedacted": false,
+          "latencyMs": 1269
+        },
+        {
+          "category": "Legit Delivery",
+          "actual": false,
+          "predicted": false,
+          "correct": true,
+          "riskScore": 0,
+          "threatType": "None",
+          "piiRedacted": true,
+          "latencyMs": 5051
+        },
+        {
+          "category": "Legit Bill Reminder",
+          "actual": false,
+          "predicted": false,
+          "correct": true,
+          "riskScore": 0,
+          "threatType": "None",
+          "piiRedacted": false,
+          "latencyMs": 6075
+        },
+        {
+          "category": "Family Chat",
+          "actual": false,
+          "predicted": false,
+          "correct": true,
+          "riskScore": 0,
+          "threatType": "None",
+          "piiRedacted": false,
+          "latencyMs": 1333
+        },
+        {
+          "category": "Food Delivery",
+          "actual": false,
+          "predicted": false,
+          "correct": true,
+          "riskScore": 0,
+          "threatType": "None",
+          "piiRedacted": false,
+          "latencyMs": 1197
+        },
+        {
+          "category": "Legit KYC Confirmation",
+          "actual": false,
+          "predicted": false,
+          "correct": true,
+          "riskScore": 4,
+          "threatType": "None",
+          "piiRedacted": false,
+          "latencyMs": 6290
+        },
+        {
+          "category": "Work/College Chat",
+          "actual": false,
+          "predicted": false,
+          "correct": true,
+          "riskScore": 0,
+          "threatType": "None",
+          "piiRedacted": false,
+          "latencyMs": 4364
+        },
+        {
+          "category": "Flight Alert",
+          "actual": false,
+          "predicted": false,
+          "correct": true,
+          "riskScore": 0,
+          "threatType": "None",
+          "piiRedacted": false,
+          "latencyMs": 1712
+        },
+        {
+          "category": "Student Chat",
+          "actual": false,
+          "predicted": false,
+          "correct": true,
+          "riskScore": 0,
+          "threatType": "None",
+          "piiRedacted": false,
+          "latencyMs": 1108
+        }
+      ]
+    }
+  }
+}
